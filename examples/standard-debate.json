@@ -1,0 +1,96 @@
+{
+  "format": "debate-timer-export",
+  "version": 1,
+  "exportedAt": "2026-12-31T14:55:00.000Z",
+  "matches": [
+    {
+      "id": "8f3c1a6b2d4e5f7089a1b2c3d4e5f601",
+      "name": "标准辩论赛流程（4v4）",
+      "desc": "标准四人制辩论赛：开篇立论、质询、驳论、自由辩论、总结陈词。各环节时长可在编辑页按赛事规则调整。",
+      "proView": "人工智能的发展让人类更自由",
+      "conView": "人工智能的发展让人类更不自由",
+      "timeline": [
+        {
+          "componentKey": "noTimer",
+          "data": {
+            "title": "主席开场",
+            "subtitle": "介绍辩题、双方立场与比赛规则"
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "正方开篇立论",
+            "duration": 180
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "反方开篇立论",
+            "duration": 180
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "正方质询反方",
+            "duration": 90
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "反方质询正方",
+            "duration": 90
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "反方驳论",
+            "duration": 120
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "正方驳论",
+            "duration": 120
+          }
+        },
+        {
+          "componentKey": "doubleTimer",
+          "data": {
+            "title": "自由辩论",
+            "proLabel": "正方",
+            "proDuration": 240,
+            "conLabel": "反方",
+            "conDuration": 240
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "反方总结陈词",
+            "duration": 180
+          }
+        },
+        {
+          "componentKey": "singleTimer",
+          "data": {
+            "title": "正方总结陈词",
+            "duration": 180
+          }
+        },
+        {
+          "componentKey": "noTimer",
+          "data": {
+            "title": "主席结语",
+            "subtitle": "点评与赛果公布"
+          }
+        }
+      ]
+    }
+  ]
+}

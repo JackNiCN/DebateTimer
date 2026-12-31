@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
-
+<!--
+  @file App.vue
+  @brief 应用根组件
+  @details 仅承载顶层 RouterView，路由出口由 router/index.ts 配置；
+  全局样式在 main.ts 中引入。
+-->
 <template>
-  <h1>Debate Timer</h1>
+  <RouterView />
 </template>
-
-<style scoped></style>
