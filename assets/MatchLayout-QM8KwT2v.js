@@ -1,1 +1,0 @@
-import{E as e,g as t,r as n,w as r,y as i}from"./index-BFw_gy8x.js";var a={},o={class:`present-shell`},s=n(a,[[`render`,function(n,a){let s=e(`RouterView`);return r(),t(`div`,o,[i(s)])}],[`__scopeId`,`data-v-6645b208`]]);export{s as default};

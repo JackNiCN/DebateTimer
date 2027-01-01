@@ -1,0 +1,1 @@
+var e=`/DebateTimer/favicon.ico`;export{e as t};
