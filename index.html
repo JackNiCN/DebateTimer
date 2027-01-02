@@ -16,10 +16,176 @@
         } catch (e) {}
       })()
     </script>
+    <style>
+      /* 首屏内联加载动画：HTML 到达即渲染，不依赖任何外链资源，样式与 tokens.css 的浅/深色值保持一致 */
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4f7f6;
+        color: #172a27;
+        font-family:
+          Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition:
+          opacity 0.35s ease,
+          visibility 0s linear 0.35s;
+      }
+
+      :root[data-theme='dark'] #boot-loader {
+        background: #121b19;
+        color: #eaf2ef;
+      }
+
+      #boot-loader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #boot-loader .boot-loader__panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        /* 延迟淡入：资源加载很快时不闪烁，加载较慢时平滑出现 */
+        animation: boot-appear 0.4s ease 0.15s both;
+      }
+
+      #boot-loader .boot-loader__mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+      }
+
+      #boot-loader .boot-loader__ring {
+        position: absolute;
+        inset: 0;
+        border: 3px solid #e1e9e6;
+        border-top-color: #168875;
+        border-radius: 50%;
+        animation: boot-spin 1s linear infinite;
+      }
+
+      :root[data-theme='dark'] #boot-loader .boot-loader__ring {
+        border-color: #2c3c37;
+        border-top-color: #55b69d;
+      }
+
+      #boot-loader .boot-loader__logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        animation: boot-breathe 2.4s ease-in-out infinite;
+      }
+
+      #boot-loader .boot-loader__title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      #boot-loader .boot-loader__hint {
+        margin: 0;
+        font-size: 13px;
+        color: #526561;
+      }
+
+      :root[data-theme='dark'] #boot-loader .boot-loader__hint {
+        color: #bac9c3;
+      }
+
+      #boot-loader .boot-loader__track {
+        width: 152px;
+        height: 3px;
+        border-radius: 99px;
+        background: rgb(22 136 117 / 14%);
+        overflow: hidden;
+      }
+
+      :root[data-theme='dark'] #boot-loader .boot-loader__track {
+        background: rgb(85 182 157 / 20%);
+      }
+
+      #boot-loader .boot-loader__track::before {
+        content: '';
+        display: block;
+        width: 38%;
+        height: 100%;
+        border-radius: inherit;
+        background: #168875;
+        animation: boot-slide 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+
+      :root[data-theme='dark'] #boot-loader .boot-loader__track::before {
+        background: #55b69d;
+      }
+
+      @keyframes boot-appear {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes boot-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes boot-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(350%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader .boot-loader__panel,
+        #boot-loader .boot-loader__ring,
+        #boot-loader .boot-loader__logo,
+        #boot-loader .boot-loader__track::before {
+          animation: none;
+        }
+      }
+    </style>
     <title>Debate Timer</title>
   </head>
 
   <body>
+    <!-- 首屏加载动画：不依赖 Vue 与外部资源，首屏就绪后由 main.ts 淡出移除 -->
+    <div id="boot-loader" role="status" aria-live="polite" aria-label="正在加载 Debate Timer">
+      <div class="boot-loader__panel">
+        <div class="boot-loader__mark">
+          <span class="boot-loader__ring" aria-hidden="true"></span>
+          <img class="boot-loader__logo" src="/favicon.ico" alt="" width="56" height="56" />
+        </div>
+        <p class="boot-loader__title">Debate Timer</p>
+        <p class="boot-loader__hint">正在加载资源…</p>
+        <div class="boot-loader__track" aria-hidden="true"></div>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

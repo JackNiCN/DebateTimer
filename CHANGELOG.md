@@ -2,6 +2,18 @@
 
 本项目所有显著变更都会记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] - 2027-01-02
+
+### 新增
+
+- 首屏加载动画：在 `index.html` 内联样式与标记，HTML 到达即渲染，不依赖外链资源；包含环形旋转、Logo 呼吸与不确定进度条，自动适配浅色 / 深色主题并尊重 `prefers-reduced-motion`。
+- 路由切换进度条：接入 NProgress，懒加载页面切换时在顶部显示主题化细进度条（颜色读取 `--primary`），导航完成或出错时自动收尾；首次导航由首屏动画接管，避免叠加。
+
+### 变更
+
+- `src/main.ts` 在首屏路由就绪并完成绘制后淡出移除加载动画，并设 8 秒兜底超时，避免初始化异常时动画长期遮挡页面。
+- 新增运行时依赖 `nprogress` 与开发依赖 `@types/nprogress`，新增样式文件 `src/style/nprogress.css`。
+
 ## [0.2.0] - 2026-12-31
 
 ### 新增

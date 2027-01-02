@@ -16,6 +16,9 @@
           全局快捷键控制与多级时间提醒，所有比赛数据仅保存在当前浏览器中， 并可随时导出为 JSON
           或二进制文件进行备份与迁移。
         </p>
+        <p>
+          离线版下载：<a href="https://github.com/JackNiCN/DebateTimer/releases/latest">点击这里</a>
+        </p>
       </div>
       <div class="about-version">
         <span>版本</span>
